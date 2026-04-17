@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>莉宝的生日会 | 小宇爱莉宝永远</title>
+  <meta name="description" content="祝莉宝生日快乐！专属生日网站，记录我们的美好时光。">
+  <meta name="keywords" content="生日,祝福,莉宝,生日快乐,爱情,小宇,晓莉">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap');
+  </style>
+  <head>
+  <!-- 在已有代码之后添加 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+</head>
+</head>
+<body>
+  <!-- 背景装饰元素 -->
+  <div class="bg-hearts">
+    <div class="heart">❤</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">💗</div>
+    <div class="heart">💓</div>
+  </div>
+  
+  <!-- 音乐控制悬浮按钮 -->
+  <div class="music-control">
+    <button class="music-btn" onclick="toggleBGM()" id="bgmToggle">🎵</button>
+    <input type="range" min="0" max="1" step="0.1" value="0.7" id="bgmVolume">
+  </div>
+
+  <!-- 页面0：密码页 -->
+  <div class="page active" id="page0">
+    <div class="home-header">
+      <h1 class="main-title">💕 欢迎来到莉宝的生日会 💕</h1>
+      <p class="subtitle">小宇为莉宝精心准备的生日惊喜</p>
+    </div>
+    
+    <div class="home-images">
+      <div class="image-frame left-frame">
+        <img src="assets/images/home_left.jpg" alt="莉宝的美丽瞬间" loading="lazy">
+        <div class="frame-decoration"></div>
+      </div>
+      <div class="image-frame right-frame">
+        <img src="assets/images/home_right.jpg" alt="我们的美好回忆" loading="lazy">
+        <div class="frame-decoration"></div>
+      </div>
+    </div>
+    
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h2>🔐 生日密码验证</h2>
+          <p>请输入莉宝的农历生日进入专属空间</p>
+        </div>
+        
+        <div class="input-group">
+          <input type="password" id="password" placeholder="输入密码 (8位数字)" autocomplete="off" maxlength="8">
+          <div class="input-decoration">
+            <span class="decoration-heart">💖</span>
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button class="btn-primary" onclick="checkPassword()">
+            <span class="btn-icon">🎂</span>
+            进入生日会
+          </button>
+          <button class="btn-secondary" onclick="skipLogin()">
+            <span class="btn-icon">🚀</span>
+            游客访问
+          </button>
+        </div>
+        
+        <div class="login-hint">
+          <p>💡 提示：密码是莉宝的农历生日，8位数字</p>
+          <p>👀 游客模式可以浏览大部分内容，但部分功能受限</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-note">
+      <p>❤️ 用心制作的生日礼物 | © 2026 小宇 爱 莉宝 永远 ❤️</p>
+    </div>
+  </div>
+
+  <!-- 页面1：吹蜡烛（已修复） -->
+  <div class="page" id="page1">
+    <div class="page-header">
+      <h1>🎂 吹蜡烛许愿 🎂</h1>
+      <p class="page-subtitle">对着手机麦克风吹气，为莉宝吹灭生日蜡烛</p>
+    </div>
+    
+    <div class="cake-container">
+      <div class="cake">
+        <!-- 蛋糕主体 -->
+        <div class="cake-base"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-top"></div>
+        
+        <!-- 蜡烛 -->
+        <div class="candles">
+          <div class="candle">
+            <div class="candle-body"></div>
+            <div class="flame active"></div>
+            <div class="sparkle"></div>
+          </div>
+          <div class="candle">
+            <div class="candle-body"></div>
+            <div class="flame active"></div>
+            <div class="sparkle"></div>
+          </div>
+          <div class="candle">
+            <div class="candle-body"></div>
+            <div class="flame active"></div>
+            <div class="sparkle"></div>
+          </div>
+        </div>
+        
+        <!-- 装饰 -->
+        <div class="cake-decoration">
+          <div class="cherry">🍒</div>
+          <div class="cherry">🍒</div>
+          <div class="cherry">🍒</div>
+        </div>
+      </div>
+      
+      <!-- 生日快乐文字 -->
+      <div class="birthday-text" id="happyText">
+        <span class="text-effect">莉</span>
+        <span class="text-effect">宝</span>
+        <span class="text-effect">生</span>
+        <span class="text-effect">日</span>
+        <span class="text-effect">快</span>
+        <span class="text-effect">乐</span>
+        <span class="text-effect">！</span>
+      </div>
+    </div>
+    
+    <!-- 祝福气泡 -->
+    <div class="bubble-container" id="bubbleContainer">
+      <div class="bubble-instruction">
+        <p>💨 对着手机麦克风吹气，或点击下方按钮跳过</p>
+      </div>
+    </div>
+    
+  
+    <!-- 麦克风状态指示 -->
+    <div class="mic-status" id="micStatus">
+      <div class="mic-icon">🎤</div>
+      <div class="mic-text">正在检测麦克风...</div>
+      <div class="mic-visualizer">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+        <!-- 导航按钮 -->
+    <div class="control-buttons">
+      <button class="nav-btn prev-btn" onclick="goToPage(0)">
+        <span>←</span> 返回
+      </button>
+      <button class="nav-btn action-btn" onclick="skipBlowCandles()">
+        <span>⏩</span> 跳过吹蜡烛
+      </button>
+      <button class="nav-btn next-btn" onclick="goToPage(2)" id="nextPageBtn" disabled>
+        下一页 <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 页面2：莉宝简介 -->
+  <div class="page" id="page2">
+    <div class="page-header">
+      <h1>💕 我的莉宝 💕</h1>
+      <p class="page-subtitle">关于莉宝的一切，都让我心动</p>
+    </div>
+    
+    <div class="profile-container">
+      <div class="profile-card">
+        <!-- 照片区域 -->
+        <div class="profile-photo-section">
+          <div class="photo-frame">
+            <img src="assets/images/profile_vertical.jpg" alt="美丽的莉宝" loading="lazy">
+            <div class="photo-overlay">
+              <div class="overlay-text">我最爱的莉宝</div>
+              <div class="heart-burst">💖</div>
+            </div>
+          </div>
+          <div class="photo-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-label">生日</span>
+              <span class="stat-value">农历 2007.03.06</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">❤️</span>
+              <span class="stat-label">在一起</span>
+              <span class="stat-value" id="loveDaysCalc">计算中...</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 信息区域 -->
+        <div class="profile-info-section">
+          <div class="info-header">
+            <h2>👑 莉宝专属档案 👑</h2>
+            <div class="crown-icon">👸</div>
+          </div>
+          
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="item-icon">👤</span>
+              <div class="item-content">
+                <h3>爱妃姓名</h3>
+                <p>李晓莉 (莉宝)</p>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <span class="item-icon">🤵</span>
+              <div class="item-content">
+                <h3>专属男友</h3>
+                <p>赵宇航 (小宇)</p>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <span class="item-icon">🏷️</span>
+              <div class="item-content">
+                <h3>男友赐封</h3>
+                <p>莉宝、晓宝、婆娘、大猪蹄</p>
+              </div>
+            </div>
+            
+            <div class="info-item">
+              <span class="item-icon">🎮</span>
+              <div class="item-content">
+                <h3>爱妃雅趣</h3>
+                <p>打王者、化妆、美甲、爱对象</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 私语区域 -->
+          <div class="love-message">
+            <div class="message-header">
+              <span class="message-icon">💌</span>
+              <h3>小宇的私语</h3>
+            </div>
+<div class="poem">
+<p>黑夜下你黑色的眼睛</p>
+<p>如同树上黑色的叶子</p>
+<p>在昏暗的路灯下露出她</p>
+<p>亮绿色的神情</p>
+<p>俏皮的晚风轻佻着她的长发</p>
+<p>却无意拨动了你的眼睛……</p>
+</div>
+<div class="sign">《——美梦》</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 导航按钮 -->
+    <div class="control-buttons">
+      <button class="nav-btn prev-btn" onclick="goToPage(1)">
+        <span>←</span> 上一页
+      </button>
+      <button class="nav-btn next-btn" onclick="goToPage(3)">
+        下一页 <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 页面3：时光相册 -->
+  <div class="page" id="page3">
+    <div class="page-header">
+      <h1>📸 时光相册 📸</h1>
+      <p class="page-subtitle">记录我们每一个美好的瞬间</p>
+    </div>
+    
+    <div class="album-grid">
+      <div class="album-card" onclick="openAlbum(1)">
+        <div class="album-cover">
+          <img src="assets/images/album1_1.jpg" alt="美丽莉宝" loading="lazy">
+          <div class="album-overlay">
+            <span class="view-btn">👀 查看相册</span>
+          </div>
+        </div>
+        <div class="album-info">
+          <h3>💃 美丽莉宝</h3>
+          <p>9张照片 | 点击查看</p>
+        </div>
+      </div>
+      
+      <div class="album-card" onclick="openAlbum(2)">
+        <div class="album-cover">
+          <img src="assets/images/album2_1.jpg" alt="可爱莉宝" loading="lazy">
+          <div class="album-overlay">
+            <span class="view-btn">👀 查看相册</span>
+          </div>
+        </div>
+        <div class="album-info">
+          <h3>😊 可爱莉宝</h3>
+          <p>9张照片 | 点击查看</p>
+        </div>
+      </div>
+      
+      <div class="album-card" onclick="openAlbum(3)">
+        <div class="album-cover">
+          <img src="assets/images/album3_1.jpg" alt="嘿嘿莉宝" loading="lazy">
+          <div class="album-overlay">
+            <span class="view-btn">👀 查看相册</span>
+          </div>
+        </div>
+        <div class="album-info">
+          <h3>😄 嘿嘿莉宝</h3>
+          <p>9张照片 | 点击查看</p>
+        </div>
+      </div>
+      
+      <div class="album-card" onclick="openAlbum(4)">
+        <div class="album-cover">
+          <img src="assets/images/album4_1.jpg" alt="最爱莉宝" loading="lazy">
+          <div class="album-overlay">
+            <span class="view-btn">🎬 观看视频</span>
+          </div>
+        </div>
+        <div class="album-info">
+          <h3>💖 最爱莉宝</h3>
+          <p>专属视频 | 点击观看</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 导航按钮 -->
+    <div class="control-buttons">
+      <button class="nav-btn prev-btn" onclick="goToPage(2)">
+        <span>←</span> 上一页
+      </button>
+      <button class="nav-btn next-btn" onclick="goToPage(4)">
+        下一页 <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 相册弹窗 -->
+  <div class="modal" id="albumModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-body" id="albumModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 视频弹窗 -->
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeVideoModal()">×</button>
+      <div class="modal-body" id="videoModalBody"></div>
+    </div>
+  </div>
+
+
+      
+
+<!-- 页面4：时空回信 -->
+  <div class="page" id="page4">
+    <div class="page-header">
+      <h1>💌 时空回信 💌</h1>
+      <p class="subtitle">小宇写给莉宝的心里话</p>
+    </div>
+    
+    <div class="letter-container">
+      <!-- 音频播放器 -->
+      <div class="audio-player">
+        <div class="player-header">
+          <h3>🎧 小宇的录音</h3>
+          <div class="player-controls">
+            <button class="player-btn" onclick="toggleVoice()" id="voiceToggle">
+              <span id="voiceIcon">▶️</span>
+            </button>
+            <button class="player-btn download-btn" onclick="downloadVoice()">
+              <span>📥</span> 下载
+            </button>
+          </div>
+        </div>
+        
+        <div class="player-progress">
+          <input type="range" id="voiceProgress" min="0" max="100" value="0">
+          <div class="time-display">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+          </div>
+        </div>
+        
+        <div class="volume-control">
+          <span>🔈</span>
+          <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="0.7">
+          <span>🔊</span>
+        </div>
+      </div>
+      
+      <!-- 左右书信框容器 -->
+      <div class="letter-content">
+               
+        <!-- 左侧书信框：小宇回信 -->
+        <div class="letter-paper">
+          <div class="paper-header">
+            <div class="stamp">💌</div>
+            <div class="letter-date">（晓莉来信）2025年5月11日</div>
+          </div>
+          <div class="letter-text">
+                       <h3>讨人厌的宇航小朋友：</h3>
+    <p>你好哦。</p>
+
+    <p>如果在一个平行世界，我们一起上幼儿园，你一定会被我打的。因为你小时候就是很惹人厌呀。</p>
+
+    <p>在你说“你妈妈不要你了”、欺负小女孩时，我会挺身而出，暴打你一顿！打哭你哦。我小时候可厉害了，绝对打得过你。要是你问我为什么打你，当然是你惹女孩子不开心。打架的我们会被你的金老师罚站、打手心。但是没关系，小小的你和我都不怕。我会骂你坏，因为我只会这么说。</p>
+
+    <p>我会在你哭得眼泪鼻涕混一起时，得意地说：“你妈妈不要你了。”你可能会疑惑地问，妈妈是什么？我会愣一下，告诉你妈妈是很温柔的很勇敢的人，像水一样，拥有看似柔软却坚韧的力量，妈妈一个人走了很远的路，她很厉害，很辛苦。我最喜欢妈妈啦！我可能会急地不知道怎么给你表达，就手舞足蹈地比划。</p>
+
+    <p>之后，我会一直缠着你让你和我玩，我们两个笨笨的小孩会一起好奇：爱是什么。我也不知道，我的亲情里面缺失父亲的角色，我们探讨不出来爱，但我们得到了好朋友。</p>
+
+    <p>我会让你带我一起抓黄鳝，不过你不能放我身上吓唬我，我害怕。以前有群男孩用螃蟹夹我，可痛了。我会给你吃泡泡糖，我们比谁吹的泡泡大，我比不过我就哭。我会让你和我一起学做饭，我们踩着小板凳研究怎么开火，观察咕嘟咕嘟的沸水、热腾腾的水汽，一起切歪歪扭扭的蔬果。我们可以一起抓蜻蜓，用蜘蛛网编的那种。我们可以一起做很多很多有意思的事。</p>
+
+    <p>骗你的啦，我们不可能一起上幼儿园啦，所以我有了你写这这段文字的契机。你现在成长得很好，我希望你能一直保持对世界的好奇和纯真。你的真诚难能可贵。</p>
+
+    <p>我写这个不是出于喜欢的情愫，只是单纯地对一个勇敢小孩的嘉奖。懂事的孩子应该得到双倍的糖果。你真的很厉害哦。</p>
+      
+            <div class="sign">晓莉</div>
+            <div class="sign">2025.5.11</div>
+            <div class="signature-hearts">❤️ 💌 ❤️</div>
+          </div>
+        </div>
+        
+        <!-- 右侧书信框：晓莉来信 -->
+        <div class="letter-paper">
+          <div class="paper-header">
+            <div class="stamp">💌</div>
+            <div class="letter-date">（小宇回信）2026年4月15日</div>
+          </div>
+          <div class="letter-text">
+             <h3>亲爱的晓莉小朋友：</h3>
+            
+           
+            <p>你好呀！</p>
+            <p>由于各种原因，很抱歉这么晚才给你回信。你知道吗，过几天就是你十九岁生日哦，提前祝你生日快乐！</p>
+            <p>如果说，遇见你是我得到的第一颗糖果，那承蒙你喜欢就是我得到的第二颗。第一颗略显酸涩，于是吃下第二颗，之后的嘴巴里，只剩下一抹甜味回荡。</p>
+            <p>看完你的来信，我不禁想，小时候的我，到底有多惹人厌烦，却又惹得你多少喜欢？如果我们从小就在一起，那该有多好。我要带你去钓黄鳝，然后在你夸赞我厉害的时候忽然把它放在你手上，你肯定会大叫着，下意识把它抛开，黄鳝在你恐惧的眼神下游回了洞里，你抱怨我故意吓唬你的同时，又自责将黄鳝放跑了，可我只看着你多情变换的眼睛、时不时撅起的小嘴，我到底要不要告诉你，你真的好可爱！</p>
+            <p>你是有多害怕螃蟹呢？我非要试试，掰掉它的两只大钳子，放在你的手心里，不要怕，它已经被我缴械了，如果以后别人还用螃蟹吓唬你，你就把蟹钳子扯下来戳他们屁股，他们太坏了，嘿嘿，我可不坏。</p>
+            <p>得去上幼儿园了，就我们两个去，你怕不怕？不怕，是因为有我在吗？哈哈，放心，我会保护你的。早上六点半，打着手电，穿过树林，跨过小溪，走完了毛坯路，不管有多远，多难走，好似只要我的手放在你手里面，此外的时间也会变慢了，脚步也似乎显得更轻松，看着你乐此不疲的模样，我在想，真的是因为有我在你才这么开心吗？哈哈......</p>
+            <p>经过我们多次努力，终于找到金老师了，我们顺利的进了教室，旁边的小女孩好爱哭，是不是因为她妈妈刚离开了，我不懂，我只好安慰她：“不要哭了，你妈妈不要你了。”可是，女孩反而哭的更大声了，我不理解，只觉得十分好笑，“啊，啊，疼！”，正当我咧着嘴笑时，你一把揪住我的耳朵，又在后背给了我两拳，“你下手怎么这么狠啊！”，疼的我直叫金老师， “谁叫你说话这么坏！”你反问我的时候又给了我两拳。</p>
+            <p>我们可不会被金老师叫过去，我们两个最乖了，不哭不闹，只是偶尔打架，恶作剧罢了。</p>
+            <p>放学的时候我想拉着你走，当我又有理由牵你手时，你莫名其妙的给我来一句：“你妈妈不要你了。”说完便气哄哄的跑了出去，我不理解，我追上前去，我疑惑的问你：“妈妈到底是什么？”</p>
+            <p>你停下脚步，愣了一下，好像又明白了什么，耐心的对我说：“妈妈是很温柔很勇敢的人，像水一样，拥有看似柔软却坚韧的力量，妈妈一个人走了很远的路，她很厉害，很辛苦。我最喜欢妈妈啦！”到底有多好呢，你却总也无法具体描述了，只好手舞足蹈起来，说：“有这么好呀！”</p>
+            <p>“那爸爸呢？”我一路上追着你问，好似发现了不得了的世界。“不知道诶，我的亲情里缺乏父亲这个角色……”你的脸愁苦了起来，往事好像如尖刀般就要向你刺来，我望向你的眼睛时，那份光亮变得黯淡，“不知道就不知道呗，在意那么多干嘛，我们是小孩子啦，又不是糟糕的大人。“我小心翼翼的看着你的眼睛，你想了想，马上又认真回怼到：”我妈妈才不糟糕呢，我妈妈最好了！“</p>
+            <p>真神奇的脑回路，你好像又生气了，我又得追上来安慰你：”好吧好吧，我承认你妈妈最好啦，要不这样，我们来玩过家家吧，你当妈妈，我当爸爸，我让我们家那只小狗当儿子。“</p>
+            <p>你又不说话了，只顾自己走着，我在你左右来回走动，嘴里碎碎念，你依旧不说话。太阳西落时切割着山峦，美丽的黄昏线精准的落入你发间，小时候的我怎么懂得美，只是盯着你看了好久好久，就在夕阳下山的某一瞬间，你终究还是笑了笑，从口袋里给了我一颗糖……</p>
+            <p>当然，我们是没有机会一起上幼儿园的，不过也谢谢你填补我对美好童年的幻想,我已知足。至今我也在想，你是通过哪种情愫写的那封信，对我的喜欢？或者是敬佩于我的勇敢？亦或是对我的怜悯？我不知道，但是，在你可爱灵动又真诚的文字里，我活的格外自在，或许，这正是我想要的，谢谢你，晓莉小朋友。</p>
+            <p>不敢想象，在某个春日的黄昏里，我和19岁的你牵着手走在车水马龙的柏油路上，你在前边，我跟在你身后，你向前走时，又时不时往回看，毫不在意路边诱人的美食，漠不关心远处令人赞叹的落日。你是否也注意到了，当你望向我时，那被你深深牵引的，我的眼睛？</p>
+            <p>怯懦的小女孩第一次向男孩子表达勇敢，于是我得到了你给我的第二颗糖果……</p>
+            <p>这是事实。</p>
+            <p>愿你安好</p>
+          </div>
+          <div class="letter-signature">
+            <p>永远爱你的</p>
+            <p class="signature-name">小宇</p>
+            <div class="signature-hearts">❤️ 💌 ❤️</div>
+          </div>
+        </div>
+        
+      </div> <!-- 这里闭合 letter-content -->
+    </div> <!-- 这里闭合 letter-container -->
+    
+    <!-- ！！！ 正确的导航按钮位置：page4 的直接子元素 ！！！ -->
+    <div class="control-buttons">
+      <button class="nav-btn prev-btn" onclick="goToPage(3)">
+        <span>←</span> 上一页
+      </button>
+      <button class="nav-btn next-btn" onclick="goToPage(5)">
+        下一页 <span>→</span>
+      </button>
+    </div>
+
+</div> <!-- 这里闭合 page4 -->
+  <!-- 页面5：心愿墙 -->
+  <div class="page" id="page5">
+    <div class="page-header">
+      <h1>✨ 心愿墙 ✨</h1>
+      <p class="page-subtitle">写下你的祝福，留下美好的回忆</p>
+    </div>
+    
+ <!-- 在一起天数 -->
+<div class="love-days-counter">
+  <div class="counter-card">
+    <div class="counter-icon">💑</div>
+    <div class="counter-content">
+      <h3>我们在一起</h3>
+      <div class="counter-number" id="loveDaysDisplay">00天 00:00:00</div>
+      <!-- 移除了单独的“天 💕”段落，因为计时器已包含“天”字 -->
+    </div>
+    <div class="counter-date">从 2026-02-25 01:21:03 开始</div>
+  </div>
+</div>
+    
+    <!-- 功能网格 -->
+    <div class="wish-grid">
+      <!-- 心愿单 -->
+      <div class="wish-card">
+        <div class="card-header">
+          <h3>💝 心愿单</h3>
+          <div class="card-icon">✨</div>
+        </div>
+        <textarea class="wish-input" id="wishInput" placeholder="写下你的心愿..."></textarea>
+        <div class="card-actions">
+          <button class="action-btn" onclick="submitWish()">提交心愿</button>
+          <button class="action-btn secondary" onclick="openWishModal()">查看心愿</button>
+        </div>
+      </div>
+      
+      <!-- 照片墙 -->
+      <div class="wish-card">
+        <div class="card-header">
+          <h3>📷 照片墙</h3>
+          <div class="card-icon">🖼️</div>
+        </div>
+        <div class="card-content">
+          <p>上传照片，留下美好瞬间</p>
+        </div>
+        <div class="card-actions">
+          <button class="action-btn" onclick="document.getElementById('photoUpload').click()">上传照片</button>
+          <button class="action-btn secondary" onclick="openPhotoModal()">查看照片</button>
+        </div>
+        <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;">
+      </div>
+      
+      <!-- 留言板 -->
+      <div class="wish-card">
+        <div class="card-header">
+          <h3>💬 留言板</h3>
+          <div class="card-icon">📝</div>
+        </div>
+        <textarea class="wish-input" id="messageInput" placeholder="写下你的祝福..."></textarea>
+        <div class="card-actions">
+          <button class="action-btn" onclick="submitMessage()">提交留言</button>
+          <button class="action-btn secondary" onclick="openMessageModal()">查看留言</button>
+        </div>
+      </div>
+      
+      <!-- 视频墙 -->
+      <div class="wish-card">
+        <div class="card-header">
+          <h3>🎬 视频墙</h3>
+          <div class="card-icon">🎥</div>
+        </div>
+        <div class="card-content">
+          <p>分享视频，记录快乐时光</p>
+        </div>
+        <div class="card-actions">
+          <button class="action-btn" onclick="document.getElementById('videoUpload').click()">上传视频</button>
+          <button class="action-btn secondary" onclick="openVideoWallModal()">查看视频</button>
+        </div>
+        <input type="file" id="videoUpload" accept="video/*" multiple style="display: none;">
+      </div>
+    </div>
+    
+    <!-- 导航按钮 -->
+    <div class="control-buttons">
+      <button class="nav-btn prev-btn" onclick="goToPage(4)">
+        <span>←</span> 上一页
+      </button>
+      <button class="nav-btn action-btn" onclick="showBirthdayWish()">
+        <span>🎁</span> 生日祝福
+      </button>
+    </div>
+  </div>
+
+  <!-- 心愿弹窗 -->
+  <div class="modal" id="wishModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeWishModal()">×</button>
+      <h2>💝 所有心愿</h2>
+      <div class="modal-body" id="wishModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 照片弹窗 -->
+  <div class="modal" id="photoWallModal">
+    <div class="modal-content large">
+      <button class="modal-close" onclick="closePhotoWallModal()">×</button>
+      <h2>📷 照片墙</h2>
+      <div class="photo-grid" id="photoWallContent"></div>
+    </div>
+  </div>
+
+  <!-- 留言弹窗 -->
+  <div class="modal" id="messageModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeMessageModal()">×</button>
+      <h2>💬 所有留言</h2>
+      <div class="modal-body" id="messageModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 视频墙弹窗 -->
+  <div class="modal" id="videoWallModal">
+    <div class="modal-content large">
+      <button class="modal-close" onclick="closeVideoWallModal()">×</button>
+      <h2>🎬 视频墙</h2>
+      <div class="video-grid" id="videoWallContent"></div>
+    </div>
+  </div>
+
+  <!-- 生日祝福弹窗 -->
+  <div class="modal" id="birthdayModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeBirthdayModal()">×</button>
+      <div class="birthday-content">
+        <div class="birthday-icon">🎂</div>
+        <h2>李晓莉生日快乐！</h2>
+        <p>愿你的十九岁如诗如画!</p>
+        <p>愿你的每一天都充满阳光!</p>
+        <p>愿你在友谊和爱情中收获幸福!</p>
+        <p class="birthday-signature">—— 永远爱你的小宇和你最好的朋友们</p>
+        <div class="birthday-confetti">🎉🎁🎂✨💕</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音频元素 -->
+  <audio id="bgm" loop>
+    <source src="assets/audios/bgm1.mp3" type="audio/mpeg">
+  </audio>
+  
+  <audio id="voiceAudio">
+    <source src="assets/audios/voice_letter.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
